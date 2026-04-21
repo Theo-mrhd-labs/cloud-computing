@@ -1,0 +1,10 @@
+CLAUDE.md
+
+documents/
+
+venv/
+__pycache__/
+*.pyc
+.terraform/
+*.tfstate
+*.tfstate.backup
