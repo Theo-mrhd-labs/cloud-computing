@@ -1,0 +1,11 @@
+auditConfigs:
+  - service: firestore.googleapis.com
+    auditLogConfigs:
+      - logType: ADMIN_READ
+      - logType: DATA_READ
+      - logType: DATA_WRITE
+  - service: storage.googleapis.com
+    auditLogConfigs:
+      - logType: ADMIN_READ
+      - logType: DATA_READ
+      - logType: DATA_WRITE

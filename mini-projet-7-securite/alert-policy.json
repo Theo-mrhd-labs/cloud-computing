@@ -1,0 +1,31 @@
+{
+  "displayName": "BaaS — Pic d'accès refusés (tentative non autorisée)",
+  "documentation": {
+    "content": "Plus de 5 accès PERMISSION_DENIED sur 5 minutes vers Firestore/Storage. Vérifier les logs d'audit (Data Access) pour identifier l'identité et l'origine.",
+    "mimeType": "text/markdown"
+  },
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "Accès refusés > 5 / 5 min",
+      "conditionThreshold": {
+        "filter": "metric.type=\"logging.googleapis.com/user/baas_access_denied\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "300s",
+            "perSeriesAligner": "ALIGN_SUM"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 5,
+        "duration": "0s",
+        "trigger": {
+          "count": 1
+        }
+      }
+    }
+  ],
+  "alertStrategy": {
+    "autoClose": "1800s"
+  }
+}
